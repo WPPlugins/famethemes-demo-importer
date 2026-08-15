@@ -264,6 +264,7 @@ var demo_contents_viewing_theme = window.demo_contents_viewing_theme || {};
                 url: demo_contents_params.ajaxurl,
                 data: {
                     action: 'demo_contents__import',
+                    nonce: demo_contents_params.nonce,
                     doing: doing,
                     current_theme: demo_contents_viewing_theme,
                     theme: '', // Import demo for theme ?
@@ -393,6 +394,8 @@ var demo_contents_viewing_theme = window.demo_contents_viewing_theme || {};
                     demo_url = 'https://demos.famethemes.com/'+slug+'/';
                 }
                 $( '#demo-contents--preview' ).remove();
+
+                console.log( 'demo_url', demo_url );
 
                 demo_contents_viewing_theme =  {
                     name: name,
